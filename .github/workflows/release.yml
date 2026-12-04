@@ -45,18 +45,15 @@ jobs:
             exit 1
           fi
 
-          # 5. Write the PR body to a temporary file
-          echo "$PR_BODY" > release_notes.md
-
-          # 6. Create the release and tag
+          # 5. Create the release and tag
           echo "Creating GitHub Release: ${TAG_NAME}..."
           gh release create "$TAG_NAME" \
             --target "$GITHUB_SHA" \
             --title "$RELEASE_TITLE" \
-            --notes-file release_notes.md \
-            --generate-notes
+            --generate-notes \
+            --draft
 
-          # 7. Close the milestone after the release succeeds
+          # 6. Close the milestone after the release succeeds
           echo "Closing milestone #${MILESTONE_NUMBER} (${MILESTONE_TITLE})..."
           gh api -X PATCH "repos/${{ github.repository }}/milestones/${MILESTONE_NUMBER}" \
             -f state="closed"

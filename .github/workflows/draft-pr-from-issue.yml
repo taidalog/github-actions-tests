@@ -1,0 +1,53 @@
+name: Create Draft PR from Issue
+
+on:
+  push:
+    branches:
+      - 'issue#*'
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: write
+
+jobs:
+  create-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          
+      - name: Create Draft PR if not exists
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH_NAME: ${{ github.ref_name }}
+        run: |
+          # 1. すでにこのブランチのPRが存在する場合は何もしない
+          EXISTING_PR=$(gh pr list --head "$BRANCH_NAME" --state all --json number --jq '.[0].number')
+          if [ -n "$EXISTING_PR" ]; then
+            echo "PR #${EXISTING_PR} already exists."
+            exit 0
+          fi
+
+          # 2. ブランチ名から Issue番号 を抽出（例: issue#123 -> 123）
+          ISSUE_NUM=$(echo "$BRANCH_NAME" | grep -oE '[0-9]+' | head -n 1)
+          if [ -z "$ISSUE_NUM" ]; then
+            echo "No issue number found in branch name."
+            exit 0
+          fi
+
+          # 3. Issueのタイトルを取得（存在しない番号なら終了）
+          ISSUE_TITLE=$(gh issue view "$ISSUE_NUM" --json title --jq '.title' 2>/dev/null || true)
+          if [ -z "$ISSUE_TITLE" ]; then
+            echo "Issue #${ISSUE_NUM} not found."
+            exit 0
+          fi
+
+          # 4. develop 向けの Draft PR を自動作成
+          gh pr create \
+            --base develop \
+            --head "$BRANCH_NAME" \
+            --draft \
+            --title "$ISSUE_TITLE" \
+            --body "Closes #${ISSUE_NUM}"

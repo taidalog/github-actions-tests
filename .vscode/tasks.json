@@ -1,0 +1,23 @@
+{
+    // See https://go.microsoft.com/fwlink/?LinkId=733558
+    // for the documentation about the tasks.json format
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Create a release issue",
+            "type": "shell",
+            "command": "pwsh",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "RemoteSigned",
+                "-File",
+                "${workspaceFolder}/scripts/create-release-issue.ps1"
+            ],
+            "problemMatcher": [
+                "$msCompile"
+            ],
+            "detail": "Creates a release issue with TODOs on GitHub."
+        }
+    ]
+}

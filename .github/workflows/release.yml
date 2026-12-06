@@ -55,6 +55,6 @@ jobs:
               exit 1
             fi
 
-            gh release create "$TAG_NAME" --title "$VERSION" --generate-notes
+            gh release create "$TAG_NAME" --title "$VERSION" --generate-notes --draft
             gh api -X PATCH "repos/${{ github.repository }}/milestones/${MILESTONE_NUMBER}" -f "state=closed"
           fi

@@ -55,7 +55,7 @@ jobs:
               IS_PRERELEASE="false"
             fi
             
-            gh release create "$TAG_NAME" --title "$VERSION" --generate-notes --pre-release=$IS_PRERELEASE --draft
+            gh release create "$TAG_NAME" --title "$VERSION" --generate-notes --prerelease=$IS_PRERELEASE --draft
             
             # MILESTONE_NUMBER=$(gh pr view "$PR_NUMBER" --json milestone --jq '.milestone.number')
 

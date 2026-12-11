@@ -30,6 +30,7 @@ jobs:
         run: |
           if [[ "$PR_TITLE" =~ ^Release[[:space:]]+([0-9]+\.[0-9]+\.[0-9]+[^[:space:]]*) ]]; then
             VERSION="${BASH_REMATCH[1]}"
+            echo "Extracted version: $VERSION"
             
             TAG_NAME="v$VERSION"
 
@@ -45,7 +46,8 @@ jobs:
             fi
             
             gh release create "$TAG_NAME" --title "$VERSION" --generate-notes --prerelease=$IS_PRERELEASE --draft
-            
+            echo "Released '$TAG_NAME'"
+
             # MILESTONE_NUMBER=$(gh pr view "$PR_NUMBER" --json milestone --jq '.milestone.number')
 
             if [ -z "$MILESTONE_NUMBER" ] || [ "$MILESTONE_NUMBER" = "null" ]; then
@@ -54,4 +56,5 @@ jobs:
             fi
           
             gh api -X PATCH "repos/${{ github.repository }}/milestones/${MILESTONE_NUMBER}" -f "state=closed"
+            echo "Closed milestone #${MILESTONE_NUMBER}"
           fi

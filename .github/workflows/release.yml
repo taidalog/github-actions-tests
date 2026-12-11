@@ -37,11 +37,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_TITLE: ${{ github.event.pull_request.title }}
+          MILESTONE_NUMBER: ${{ github.event.pull_request.milestone.number }}
         run: |
           if [[ "$PR_TITLE" =~ ^Release[[:space:]]+([0-9]+\.[0-9]+\.[0-9]+[^[:space:]]*) ]]; then
             VERSION="${BASH_REMATCH[1]}"
 
-            MILESTONE_NUMBER=$(gh pr view "$PR_NUMBER" --json milestone --jq '.milestone.number')
+            # MILESTONE_NUMBER=$(gh pr view "$PR_NUMBER" --json milestone --jq '.milestone.number')
 
             if [ -z "$MILESTONE_NUMBER" ] || [ "$MILESTONE_NUMBER" = "null" ]; then
               echo "This PR does not have a milestone attached."

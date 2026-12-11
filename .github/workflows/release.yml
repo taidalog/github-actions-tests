@@ -44,8 +44,8 @@ jobs:
             MILESTONE_NUMBER=$(gh pr view "$PR_NUMBER" --json milestone --jq '.milestone.number')
 
             if [ -z "$MILESTONE_NUMBER" ] || [ "$MILESTONE_NUMBER" = "null" ]; then
-              echo "Error: This PR does not have a milestone attached."
-              exit 1
+              echo "This PR does not have a milestone attached."
+              exit 0
             fi
 
             TAG_NAME="v$VERSION"

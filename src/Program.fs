@@ -7,5 +7,7 @@ module Program =
 
     let h x = (f >> g) x
 
+    let it' = "go"
+
     [<EntryPoint>]
     let main _ = 0

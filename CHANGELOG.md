@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.15.0](https://github.com/taidalog/github-actions-tests/compare/v0.14.0...v0.15.0) (2026-12-12)
+
+
+### Features
+
+* add an entry point ([#82](https://github.com/taidalog/github-actions-tests/issues/82)) ([2cf6806](https://github.com/taidalog/github-actions-tests/commit/2cf6806c93974a21e0c69590bdaeb4799804a526))
+* add another function ([#88](https://github.com/taidalog/github-actions-tests/issues/88)) ([a2cfb43](https://github.com/taidalog/github-actions-tests/commit/a2cfb43274fe9e57c5ba14f06f83ab09fdd47524))
+
+
+### Bug Fixes
+
+* move the entry point inside module ([#85](https://github.com/taidalog/github-actions-tests/issues/85)) ([8e0a528](https://github.com/taidalog/github-actions-tests/commit/8e0a5282be784db7fde49b10dbe3738dfae5e3be))
+
 ## [0.14.0](https://github.com/taidalog/github-actions-tests/compare/v0.13.0...v0.14.0) (2026-12-12)
 
 

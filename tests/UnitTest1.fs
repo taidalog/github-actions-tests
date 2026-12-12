@@ -8,3 +8,9 @@ let Test1() =
     let actual = f 1
     let expected = 1
     Assert.Equal(expected, actual)
+
+[<Fact>]
+let Test2() =
+    let actual = g 1
+    let expected = 1
+    Assert.Equal(expected, actual)

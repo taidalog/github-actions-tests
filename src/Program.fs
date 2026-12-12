@@ -1,4 +1,4 @@
-// For more information see https://aka.ms/fsharp-console-apps
-printfn "Hello from F#"
+namespace App
 
-let f x = x
+module Program =
+    let f x = x

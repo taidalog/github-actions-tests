@@ -5,7 +5,7 @@ module Program =
 
     let g x = x
 
-    let h = f >> g
+    let h x = (f >> g) x
 
     [<EntryPoint>]
     let main _ = 0

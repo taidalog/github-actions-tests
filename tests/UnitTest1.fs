@@ -1,7 +1,10 @@
-module UnitTest1
+module App.Program.Tests
 
 open Xunit
+open App.Program
 
 [<Fact>]
 let Test1() =
-    Assert.True(true)
+    let actual = f 1
+    let expected = 1
+    Assert.Equal(expected, actual)

@@ -10,5 +10,8 @@ module Program =
     // Let it "go".
     let it' = 5
 
+    // Uh uh uh (Yeah)
+    let me = "be with you."
+
     [<EntryPoint>]
     let main _ = 0

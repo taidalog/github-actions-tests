@@ -42,30 +42,19 @@ jobs:
             exit 1
           fi
 
-          # Fetch issue title and labels
-          ISSUE_JSON=$(gh issue view "$ISSUE_NUMBER" --json title,labels)
+          # Fetch issue title
+          ISSUE_TITLE=$(gh issue view "$ISSUE_NUMBER" --json title | jq -r '.title')
 
           # Check if the issue exists and is open
-          if [ -z "$ISSUE_JSON" ] || [ "$ISSUE_JSON" = "null" ]; then
+          if [ -z "$ISSUE_TITLE" ] || [ "$ISSUE_TITLE" = "null" ]; then
             echo "Error: An issue #$ISSUE_NUMBER does not exist."
             exit 1
           fi
 
-          ISSUE_TITLE=$(printf '%s' "$ISSUE_JSON" | jq -r '.title')
-          mapfile -t LABELS < <(printf '%s' "$ISSUE_JSON" | jq -r '.labels[].name // empty')
-
-          CREATE_ARGS=(
-            --base main
-            --head "$BRANCH_NAME"
-            --title "$ISSUE_TITLE"
+          gh pr create \
+            --base main \
+            --head "$BRANCH_NAME" \
+            --title "$ISSUE_TITLE" \
             --body "Closes #${ISSUE_NUMBER}"
-          )
 
-          for label in "${LABELS[@]}"; do
-            if [[ -n "$label" ]]; then
-              CREATE_ARGS+=(--label "$label")
-            fi
-          done
-
-          gh pr create "${CREATE_ARGS[@]}"
           echo "Created PR for #$ISSUE_NUMBER: $ISSUE_TITLE"

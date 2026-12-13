@@ -5,8 +5,9 @@
   "include-component-in-tag": false,
   "include-v-in-release-name": false,
   "pull-request-title-pattern": "Release ${version}",
-  "prerelease": true,
+  "versioning": "prerelease",
   "prerelease-type": "alpha.1",
+  "prerelease": true,
   "changelog-types": [
     { "type": "feat", "section": "Features" },
     { "type": "fix", "section": "Bug Fixes" },

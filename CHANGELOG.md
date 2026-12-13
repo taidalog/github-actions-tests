@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.17.0-alpha.1](https://github.com/taidalog/github-actions-tests/compare/v0.16.0...v0.17.0-alpha.1) (2026-12-13)
+
+
+### Features
+
+* add something ([#100](https://github.com/taidalog/github-actions-tests/issues/100)) ([8bbd22f](https://github.com/taidalog/github-actions-tests/commit/8bbd22fed56fabea48a9090a08ea74063f2c55a2))
+
 ## [0.16.0](https://github.com/taidalog/github-actions-tests/compare/v0.15.0...v0.16.0) (2026-12-12)
 
 

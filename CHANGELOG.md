@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.17.0](https://github.com/taidalog/github-actions-tests/compare/v0.17.0-alpha.1...v0.17.0) (2026-12-13)
+
+
+### Features
+
+* add something different ([#109](https://github.com/taidalog/github-actions-tests/issues/109)) ([7d08243](https://github.com/taidalog/github-actions-tests/commit/7d082431af8f9633f008917491f2fdbdb78a8b78))
+* add something else ([#104](https://github.com/taidalog/github-actions-tests/issues/104)) ([0af3b29](https://github.com/taidalog/github-actions-tests/commit/0af3b292327c14662c77099ddd329722e0ecf370))
+
 ## [0.17.0-alpha.1](https://github.com/taidalog/github-actions-tests/compare/v0.16.0...v0.17.0-alpha.1) (2026-12-13)
 
 

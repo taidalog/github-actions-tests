@@ -8,7 +8,7 @@
   "versioning": "prerelease",
   "prerelease-type": "alpha.1",
   "prerelease": false,
-  "changelog-types": [
+  "changelog-sections": [
     { "type": "feat", "section": "Features" },
     { "type": "fix", "section": "Bug Fixes" },
     { "type": "perf", "section": "Performance Improvements", "hidden": false }

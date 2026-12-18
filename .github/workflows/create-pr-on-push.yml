@@ -51,10 +51,15 @@ jobs:
             exit 0
           fi
 
-          gh pr create \
+          if ! CREATE_OUTPUT=$(gh pr create \
             --base main \
             --head "$BRANCH_NAME" \
             --title "$ISSUE_TITLE" \
-            --body "Closes #${ISSUE_NUMBER}"
-
-          echo "Created PR for #$ISSUE_NUMBER: $ISSUE_TITLE"
+            --body "Closes #${ISSUE_NUMBER}" 2>&1); then
+            if gh pr view "$BRANCH_NAME" --json number >/dev/null 2>&1; then
+              echo "An open PR for '$BRANCH_NAME' was created concurrently. Skipping."
+              exit 0
+            fi
+            echo "$CREATE_OUTPUT" >&2
+            exit 1
+          fi

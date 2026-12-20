@@ -9,9 +9,94 @@ permissions:
   contents: write
   issues: write
   pull-requests: write
+  # id-token: write # NuGet
+  packages: write # GitHub Packages
 
 jobs:
-  release-please:
+  release:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
       - uses: googleapis/release-please-action@v4
+        id: release
+
+      - name: Checkout release tag
+        if: ${{ steps.release.outputs.release_created == 'true' }}
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.release.outputs.tag_name }}
+          fetch-depth: 0
+
+      - name: Setup .NET
+        if: ${{ steps.release.outputs.release_created == 'true' }}
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Restore dependencies
+        if: ${{ steps.release.outputs.release_created == 'true' }}
+        run: dotnet restore
+
+      - name: Build release tag
+        if: ${{ steps.release.outputs.release_created == 'true' }}
+        run: dotnet build -c Release --no-restore
+
+      - name: Get previous stable version from git tags
+        id: version
+        if: ${{ steps.release.outputs.release_created == 'true' }}
+        shell: bash
+        run: |
+          current_tag="${{ steps.release.outputs.tag_name }}"
+          git fetch --tags --force --quiet
+
+          # Collect tags excluding the newly created release tag, prefer stable SemVer tags,
+          # and sort by version so prereleases (e.g. -alpha.1) do not break baseline checks.
+          prev_ver=$(
+            git tag --list \
+              | grep -vxF "$current_tag" \
+              | sed 's/^v//' \
+              | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' \
+              | sort -V \
+              | tail -n 1 || true
+          )
+
+          echo "Previous version: $prev_ver"
+          printf 'baseline_version=%s\n' "$prev_ver" >> "$GITHUB_OUTPUT"
+
+      - name: Pack
+        if: ${{ steps.release.outputs.release_created == 'true' }}
+        shell: bash
+        run: |
+          baseline="${{ steps.version.outputs.baseline_version }}"
+          if [ -n "$baseline" ]; then
+            dotnet pack src/App.fsproj -c Release --no-build -o ./nupkg \
+              -p:PackageValidationBaselineVersion="$baseline"
+          else
+            dotnet pack src/App.fsproj -c Release --no-build -o ./nupkg
+          fi
+
+#      - name: NuGet login
+#        if: ${{ steps.release.outputs.release_created == 'true' }}
+#        id: login
+#        uses: NuGet/login@v1
+#        with:
+#          user: ${{ secrets.NUGET_USER }}
+
+      - name: Push to NuGet
+        if: ${{ steps.release.outputs.release_created == 'true' }}
+        shell: bash
+        env:
+          GH_OWNER: ${{ github.repository_owner }} # GitHub Packages
+        run: |
+          # dotnet nuget push "./nupkg/*.nupkg" \
+          # --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" \ # NuGet
+          # --source https://api.nuget.org/v3/index.json \ # NuGet
+          # --skip-duplicate
+
+          dotnet nuget push "./nupkg/*.nupkg" \
+            --api-key "${{ secrets.GITHUB_TOKEN }}" \ # GitHub Packages
+            --source "https://nuget.pkg.github.com/${GH_OWNER}/index.json" \ # GitHub Packages
+            --skip-duplicate

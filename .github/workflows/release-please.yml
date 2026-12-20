@@ -83,8 +83,9 @@ jobs:
         shell: bash
         env:
           GH_OWNER: ${{ github.repository_owner }} # GitHub Packages
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           dotnet nuget push "./nupkg/*.nupkg" \
-            --api-key "${{ secrets.GITHUB_TOKEN }}" \ # GitHub Packages
+            --api-key "${GH_TOKEN}" \ # GitHub Packages
             --source "https://nuget.pkg.github.com/${GH_OWNER}/index.json" \ # GitHub Packages
             --skip-duplicate

@@ -91,10 +91,10 @@ jobs:
         env:
           GH_OWNER: ${{ github.repository_owner }} # GitHub Packages
         run: |
-          # dotnet nuget push "./nupkg/*.nupkg" \
-          # --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" \ # NuGet
-          # --source https://api.nuget.org/v3/index.json \ # NuGet
-          # --skip-duplicate
+#           dotnet nuget push "./nupkg/*.nupkg" \
+#           --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" \ # NuGet
+#           --source https://api.nuget.org/v3/index.json \ # NuGet
+#           --skip-duplicate
 
           dotnet nuget push "./nupkg/*.nupkg" \
             --api-key "${{ secrets.GITHUB_TOKEN }}" \ # GitHub Packages

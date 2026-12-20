@@ -15,6 +15,3 @@ module Program =
 
     // I know I've
     let you = "down"
-
-    [<EntryPoint>]
-    let main _ = 0

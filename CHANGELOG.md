@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.17.1](https://github.com/taidalog/github-actions-tests/compare/v0.17.0...v0.17.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* fix wrong JSON property name ([#121](https://github.com/taidalog/github-actions-tests/issues/121)) ([6eb84a9](https://github.com/taidalog/github-actions-tests/commit/6eb84a9185774ebfed7fd71aec9be8f6d3c0f1ae))
+* make PR creation race-safe ([#126](https://github.com/taidalog/github-actions-tests/issues/126)) ([7e41392](https://github.com/taidalog/github-actions-tests/commit/7e4139213e2903f28802c17a39189b3e612defae))
+* make PR creation race-safe ([#127](https://github.com/taidalog/github-actions-tests/issues/127)) ([c8da7f8](https://github.com/taidalog/github-actions-tests/commit/c8da7f8e1def59ba36d97247012f9fdaa23f0d65))
+
 ## [0.17.0](https://github.com/taidalog/github-actions-tests/compare/v0.17.0-alpha.1...v0.17.0) (2026-12-13)
 
 

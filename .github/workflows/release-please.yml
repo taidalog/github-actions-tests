@@ -78,24 +78,12 @@ jobs:
             dotnet pack src/App.fsproj -c Release --no-build -o ./nupkg
           fi
 
-#      - name: NuGet login
-#        if: ${{ steps.release.outputs.release_created == 'true' }}
-#        id: login
-#        uses: NuGet/login@v1
-#        with:
-#          user: ${{ secrets.NUGET_USER }}
-
       - name: Push to NuGet
         if: ${{ steps.release.outputs.release_created == 'true' }}
         shell: bash
         env:
           GH_OWNER: ${{ github.repository_owner }} # GitHub Packages
         run: |
-#           dotnet nuget push "./nupkg/*.nupkg" \
-#           --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" \ # NuGet
-#           --source https://api.nuget.org/v3/index.json \ # NuGet
-#           --skip-duplicate
-
           dotnet nuget push "./nupkg/*.nupkg" \
             --api-key "${{ secrets.GITHUB_TOKEN }}" \ # GitHub Packages
             --source "https://nuget.pkg.github.com/${GH_OWNER}/index.json" \ # GitHub Packages

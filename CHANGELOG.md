@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.19.0](https://github.com/taidalog/github-actions-tests/compare/v0.18.0...v0.19.0) (2026-12-21)
+
+
+### ⚠ BREAKING CHANGES
+
+* fix typo in `<PackageId>` ([#148](https://github.com/taidalog/github-actions-tests/issues/148))
+
+### Miscellaneous Chores
+
+* fix typo in `<PackageId>` ([#148](https://github.com/taidalog/github-actions-tests/issues/148)) ([b85657c](https://github.com/taidalog/github-actions-tests/commit/b85657cb8e203127b6013ff7907080424ad73450))
+
 ## [0.18.0](https://github.com/taidalog/github-actions-tests/compare/v0.17.1...v0.18.0) (2026-12-21)
 
 

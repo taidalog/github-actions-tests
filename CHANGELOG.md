@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.0](https://github.com/taidalog/github-actions-tests/compare/v0.17.1...v0.18.0) (2026-12-21)
+
+
+### Features
+
+* add a function ([#145](https://github.com/taidalog/github-actions-tests/issues/145)) ([0c243ba](https://github.com/taidalog/github-actions-tests/commit/0c243baf7f155b95700818311cd9df328d6a9526))
+
 ## [0.17.1](https://github.com/taidalog/github-actions-tests/compare/v0.17.0...v0.17.1) (2026-12-20)
 
 

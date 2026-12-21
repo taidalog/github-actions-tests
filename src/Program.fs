@@ -16,9 +16,4 @@ module Program =
     // I know I've
     let you = "down"
 
-    let m a b =
-        List.init b (fun _ -> a)
-        |> List.filter ((=) a)
-        |> List.map (List.singleton)
-        |> List.fold List.append List.empty
-        |> List.fold (+) 0
+    let m a b = a * b

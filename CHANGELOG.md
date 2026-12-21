@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.20.0](https://github.com/taidalog/github-actions-tests/compare/v0.19.0...v0.20.0) (2026-12-21)
+
+
+### ⚠ BREAKING CHANGES
+
+* rename files ([#154](https://github.com/taidalog/github-actions-tests/issues/154))
+
+### Performance Improvements
+
+* optimize the processing of function `m` ([#151](https://github.com/taidalog/github-actions-tests/issues/151)) ([ac84d3f](https://github.com/taidalog/github-actions-tests/commit/ac84d3fc96537ea37055155463bc68e6c34b2f8a))
+
+
+### Miscellaneous Chores
+
+* rename files ([#154](https://github.com/taidalog/github-actions-tests/issues/154)) ([1ae2336](https://github.com/taidalog/github-actions-tests/commit/1ae2336bfc110c82b33cff3c1f1076457ced1bdf))
+
 ## [0.19.0](https://github.com/taidalog/github-actions-tests/compare/v0.18.0...v0.19.0) (2026-12-21)
 
 
